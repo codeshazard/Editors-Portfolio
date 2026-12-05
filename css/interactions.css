@@ -1,0 +1,150 @@
+.section-index {
+  --index-color: var(--paper);
+  --index-background: var(--black);
+  display: none;
+  position: fixed;
+  z-index: 11;
+  inset-inline-end: 2px;
+  inset-block-start: calc(50% + var(--header-height) / 2);
+  translate: 0 -50%;
+  color: var(--index-color);
+  background: var(--index-background);
+}
+.section-index[data-light] {
+  --index-color: var(--black);
+  --index-background: var(--yellow);
+}
+.section-index a {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  inline-size: 44px;
+  min-block-size: 44px;
+  gap: .2rem;
+  color: inherit;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+.section-index a::after {
+  content: "";
+  inline-size: 9px;
+  block-size: 1px;
+  background: currentColor;
+  opacity: .65;
+  transition: inline-size .2s ease, opacity .2s ease;
+}
+.section-index a[aria-current="location"]::after { inline-size: 23px; block-size: 2px; opacity: 1; }
+.section-index a:hover::after, .section-index a:focus-visible::after { inline-size: 23px; opacity: 1; }
+.section-index a:focus-visible { outline-offset: -3px; }
+.index-name {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.section-index a:is(:hover, :focus-visible) .index-name {
+  inset-inline-end: 100%;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  padding: .55rem;
+  inline-size: auto;
+  block-size: auto;
+  clip-path: none;
+  border: 1px solid currentColor;
+  background: var(--index-background);
+  text-transform: uppercase;
+}
+
+@media (min-width: 64rem) and (min-height: 20rem) and (hover: hover) and (pointer: fine) {
+  /* Reserve a narrow rail without wrapping or clipping any scroll-driven section. */
+  main { --section-index-gutter: 48px; }
+  main > section:not(.intro) { border-inline-end: var(--section-index-gutter) solid transparent; }
+  .section-index { display: grid; }
+  body:is(.menu-open, [data-navigating], :has(.intro:not([hidden]))) .section-index { visibility: hidden; }
+}
+
+.navigation-bar .wordmark { color: var(--paper); }
+.navigation li a:is(:focus-visible, [aria-current="location"]) { color: var(--yellow); }
+.navigation li a > span:last-child { display: block; }
+
+.navigation-curtain {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  pointer-events: none;
+  background: var(--yellow);
+  border-block-end: .3rem solid var(--charcoal);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.has-section-seam { position: relative; }
+.section-seam {
+  position: absolute;
+  inset: 0 0 auto;
+  inset-inline-end: calc(-1 * var(--section-index-gutter, 0px));
+  block-size: 1.6rem;
+  pointer-events: none;
+  transform-origin: top;
+  background: var(--yellow);
+}
+#experience .section-seam { block-size: .65rem; }
+#work .section-seam { block-size: .45rem; background: var(--charcoal); border-block-end: 1px solid var(--yellow); }
+#about .section-seam { background: var(--black); }
+
+.adaptive-cursor {
+  --cursor-ink: var(--yellow);
+  --cursor-edge: var(--black);
+  position: fixed;
+  z-index: 80;
+  inset: 0 auto auto 0;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+.adaptive-cursor[data-tone="light"] { --cursor-ink: var(--black); --cursor-edge: var(--paper); }
+.adaptive-cursor[data-tone="photo"] { --cursor-ink: var(--paper); --cursor-edge: var(--black); }
+.adaptive-cursor > span {
+  display: grid;
+  place-items: center;
+  inline-size: 18px;
+  block-size: 18px;
+  translate: -50% -50%;
+  border: 1px solid var(--cursor-ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--cursor-edge);
+  color: var(--cursor-ink);
+  font-size: .65rem;
+  font-weight: 700;
+  transition: inline-size .16s ease, block-size .16s ease, background-color .16s ease;
+}
+.adaptive-cursor[data-state] > span {
+  inline-size: 52px;
+  block-size: 52px;
+  color: var(--cursor-edge);
+  background: var(--cursor-ink);
+}
+.adaptive-cursor[data-tone="light"][data-state] > span { color: var(--paper); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-custom-pointer] { cursor: none !important; }
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .adaptive-cursor { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-index a::after { transition: none; }
+}
+@media (pointer: coarse) {
+  .menu-trigger, .navigation-bar button { position: relative; }
+  .menu-trigger::after, .navigation-bar button::after {
+    content: "";
+    position: absolute;
+    inset: -.35rem;
+  }
+}

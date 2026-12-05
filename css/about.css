@@ -1,0 +1,87 @@
+.about { background: var(--yellow); color: var(--black); }
+.editorial-line { display: block; overflow: clip; padding-block: .035em .06em; }
+.editorial-line > * { display: block; }
+.about-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .2em;
+  margin-bottom: clamp(1.75rem, 4vi, 4rem);
+  font-size: clamp(2.55rem, 8.3vi, 10rem);
+  line-height: .8;
+}
+.about-title .editorial-line { white-space: nowrap; }
+.about-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vi, 6rem);
+}
+.about-photos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  padding-bottom: 9%;
+}
+.about-photo { position: relative; min-width: 0; }
+.about-photo--primary { grid-area: 1 / 1 / 2 / 11; }
+.about-photo--secondary {
+  grid-area: 1 / 9 / 2 / 13;
+  align-self: end;
+  z-index: 1;
+  margin-bottom: -25%;
+  outline: .45rem solid var(--yellow);
+}
+.about-photo-crop { position: relative; aspect-ratio: 1; overflow: clip; background: var(--charcoal); }
+.about-photo--secondary .about-photo-crop { aspect-ratio: 3 / 4; }
+.about-photo-motion { position: absolute; inset: -12px 0; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; filter: grayscale(1) contrast(1.05); }
+.about-photo--secondary img { object-position: 50% 38%; }
+.about-copy { max-width: 38rem; padding-top: clamp(.7rem, 3.4vi, 3.5rem); }
+.about-intro { border-top: 1px solid currentColor; padding-top: .8rem; }
+.about-intro h3 {
+  margin: .4rem 0 1rem;
+  font: 900 clamp(2.65rem, 5.75vi, 6rem)/.88 var(--display);
+  text-transform: uppercase;
+}
+.about-lead { font-size: clamp(1.05rem, 1.7vi, 1.4rem); font-weight: 600; }
+.about-copy p + p { margin-top: .85rem; }
+.about-copy a { overflow-wrap: anywhere; }
+.about-philosophy { border-top: 1px solid currentColor; margin-top: clamp(1.4rem, 4vi, 3.6rem); padding-top: .75rem; }
+.about-philosophy h4 { margin: 0; }
+.about-philosophy blockquote {
+  margin-block: .55rem .7rem;
+  font: 900 clamp(1.75rem, 3.05vi, 3.4rem)/1 var(--display);
+  text-wrap: balance;
+}
+.about-expertise {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  gap: clamp(1.5rem, 5vi, 6rem);
+  margin-top: clamp(2.4rem, 5vi, 5.5rem);
+}
+.about-expertise h3 { border-top: 1px solid currentColor; padding-top: .7rem; margin-bottom: .75rem; }
+.about-crafts dl > div { padding-block: .45rem; }
+.about-crafts dt { font-weight: 700; }
+.about-crafts > p { margin-top: .65rem; max-width: 58ch; }
+.about-tools ul { list-style: none; padding: 0; margin: 0; }
+.about-tools li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+  font: 900 clamp(1.55rem, 3.3vi, 3.3rem)/1 var(--display);
+  padding-block: .5rem;
+  border-bottom: 1px solid currentColor;
+}
+.about-tools li span { font: 700 .78rem/1.4 var(--body); text-transform: uppercase; }
+
+@media (min-width: 49rem) {
+  .about { padding-block-start: clamp(3.5rem, 6vi, 7rem); }
+}
+@media (max-width: 48rem) {
+  .about-spread, .about-expertise { grid-template-columns: 1fr; }
+  .about-photos { width: min(100%, 37rem); }
+  .about-copy { padding-top: 0; }
+  .about-photo-motion { inset: 0; }
+}

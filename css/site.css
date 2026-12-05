@@ -1,0 +1,117 @@
+:root {
+  --yellow: #FFDA00;
+  --black: #090909;
+  --paper: #F5F5F5;
+  --charcoal: #292929;
+  --muted: #bdbdbd;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --body: "Space Grotesk", Arial, sans-serif;
+  --gutter: clamp(1rem, 4vi, 4.5rem);
+  --header-height: 4rem;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: var(--header-height); }
+body { margin: 0; background: var(--black); color: var(--paper); font: 400 1rem/1.55 var(--body); }
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  opacity: .075;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E") repeat;
+  background-size: 128px 128px;
+}
+h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+main:focus, section:focus { outline: none; }
+.sr-only, .skip-link:not(:focus) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus { position: fixed; z-index: 30; inset: .75rem auto auto .75rem; padding: .65rem 1rem; background: var(--paper); color: var(--black); }
+.shell { width: min(100%, 104rem); margin-inline: auto; padding-inline: var(--gutter); }
+.section-pad { padding-block: clamp(4rem, 9vi, 9rem); }
+.label { font-size: .875rem; font-weight: 700; line-height: 1.35; text-transform: uppercase; letter-spacing: .08em; }
+.section-label { border-top: 1px solid currentColor; padding-top: .8rem; margin-bottom: clamp(1rem, 3vi, 2.75rem); }
+.display {
+  font: 900 clamp(3.75rem, 12vi, 13rem)/.84 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  margin-bottom: clamp(2rem, 5vi, 5rem);
+}
+.display em { color: var(--yellow); font-style: normal; }
+
+.site-header, .navigation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: var(--header-height);
+  padding: .65rem var(--gutter);
+}
+.site-header { position: fixed; inset: 0 0 auto; z-index: 10; background: var(--black); color: var(--paper); }
+.site-header[data-light] { background: var(--yellow); color: var(--black); }
+.wordmark { font-weight: 700; letter-spacing: -.035em; text-decoration: none; white-space: nowrap; }
+.fallback-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .15rem .65rem; font-size: .875rem; }
+.menu-trigger, .navigation button {
+  display: inline-flex;
+  gap: .8rem;
+  align-items: center;
+  padding: .4rem .65rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.menu-trigger:hover, .navigation button:hover { background: var(--paper); color: var(--black); }
+.site-header[data-light] .menu-trigger:hover { background: var(--black); color: var(--yellow); }
+body.menu-open { overflow: hidden; }
+.navigation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--black);
+  color: var(--paper);
+  overscroll-behavior: contain;
+}
+.navigation-bar { position: sticky; top: 0; background: var(--black); z-index: 1; }
+.navigation ol { max-width: 72rem; margin: clamp(.75rem, 4vh, 3rem) auto; padding: 0 var(--gutter) 1rem; list-style: none; }
+.navigation li { border-top: 1px solid #555; }
+.navigation li:last-child { border-bottom: 1px solid #555; }
+.navigation li a {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: .65rem;
+  align-items: center;
+  padding: .35rem .25rem .5rem;
+  font: 900 clamp(2.6rem, min(11vi, 10vh), 7.75rem)/.9 var(--display);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.navigation li a:hover { color: var(--yellow); }
+.navigation li .label { color: var(--yellow); font-family: var(--body); }
+
+@media (max-width: 31rem) {
+  .section-pad { padding-block-start: 3rem; }
+  .display { font-size: min(15vi, 3.75rem); }
+  .wordmark { font-size: .875rem; }
+}
+

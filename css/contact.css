@@ -1,0 +1,78 @@
+.contact { min-height: 95svh; padding-bottom: 0; background: var(--black); color: var(--paper); }
+.contact-inner { display: flex; flex-direction: column; }
+.contact .section-label { margin-bottom: clamp(1rem, 2vi, 2rem); }
+.contact .contact-title {
+  font-size: clamp(2.35rem, 11.1vi, 12rem);
+  line-height: .8;
+  margin-bottom: clamp(.9rem, 2vi, 1.8rem);
+}
+.contact-title .editorial-line { white-space: nowrap; }
+.contact-brief { max-width: 44rem; color: var(--muted); margin-bottom: clamp(1.3rem, 3.5vi, 3rem); }
+.contact-methods { font-style: normal; margin-bottom: clamp(2.5rem, 6vi, 6rem); }
+.contact-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, .24fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem 1rem;
+  min-height: clamp(3.75rem, 5.55vi, 6rem);
+  padding: .65rem clamp(.6rem, 1.6vi, 1.5rem);
+  border-top: 1px solid #646464;
+}
+.contact-row:last-child { border-bottom: 1px solid #646464; }
+.contact-value { font-weight: 600; font-size: clamp(1.02rem, 2.2vi, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
+.contact-row--unavailable { color: var(--muted); }
+.contact-row--unavailable .contact-value { font-size: 1rem; font-weight: 400; }
+.contact-row[href] {
+  position: relative;
+  isolation: isolate;
+  text-decoration: none;
+  transition: color .16s linear;
+}
+.contact-row[href]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .36s cubic-bezier(.22,.72,.22,1);
+}
+.contact-arrow { font-size: clamp(1.2rem, 2.5vi, 2rem); line-height: 1; transition: transform .3s ease; }
+.contact-row:focus-visible { color: var(--black); outline: 2px solid var(--yellow); outline-offset: 3px; z-index: 1; }
+.contact-row:focus-visible::before { transform: scaleX(1); transition-duration: 0s; }
+@media (hover: hover) {
+  .contact-row[href]:hover { color: var(--black); }
+  .contact-row[href]:hover::before { transform: scaleX(1); }
+  .contact-row[href]:hover .contact-arrow { transform: translate(2px, -2px); }
+}
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+  padding-block: .65rem;
+  border-top: 1px solid #646464;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .3rem;
+  color: var(--yellow);
+  font-weight: 700;
+}
+@media (min-width: 49rem) {
+  .contact { padding-block-start: clamp(3.5rem, 6vi, 7rem); }
+}
+@media (max-width: 33rem) {
+  .contact-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: .3rem; }
+  .contact-method { grid-area: 1 / 1; }
+  .contact-value { grid-area: 2 / 1; }
+  .contact-arrow { grid-area: 1 / 2 / span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-row[href], .contact-row[href]::before, .contact-arrow { transition: none; }
+  .contact-row[href]:hover .contact-arrow { transform: none; }
+}
